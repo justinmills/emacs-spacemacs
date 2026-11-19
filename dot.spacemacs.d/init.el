@@ -64,8 +64,8 @@ This function should only modify configuration layer settings."
             shell-default-shell 'vterm
             shell-default-term-shell "/opt/homebrew/bin/bash"
             multi-term-program "/opt/homebrew/bin/bash"
-            ;; Prevent the shell from taking up the entire screen when it opens. For now assuming a
-            ;; 2 column layout so need to override the default height of 30.
+            ;; Only reached via `SPC a t s *' now; `SPC '' is `my/vterm-layout-toggle'.
+            ;; shell-pop reads 100 as full-frame, which it restores on toggle off.
             shell-default-full-span nil
             shell-default-height 100
             shell-default-position 'bottom

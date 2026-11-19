@@ -144,3 +144,38 @@
     (if path
         (shell-command (concat "open -R " (shell-quote-argument path)))
       (message "Buffer is not visiting a file."))))
+
+;; shell-pop >= 2026 treats `shell-default-height' 100 as a full-frame popup and
+;; calls `delete-other-windows', which hides a side-by-side layout. These two
+;; replace `SPC '' with one vterm per layout, shown in the selected window.
+(defun my//vterm-layout-buffer-name ()
+  "Name of the current layout's vterm buffer.
+Mirrors the convention `make-shell-pop-command' builds in Spacemacs'
+shell layer, so `SPC '' and `SPC a t s v' share one terminal per layout."
+  (concat "*" (spacemacs//current-layout-name)
+          (if (file-remote-p default-directory) "-remote" "")
+          "-vterm-1*"))
+
+(defun my/vterm-layout-toggle ()
+  "Show this layout's vterm in the selected window, or switch back out of it."
+  (interactive)
+  (let* ((name (my//vterm-layout-buffer-name))
+         (win (get-buffer-window name)))
+    (cond
+     ((equal (buffer-name) name)
+      ;; The vterm buffer is shared across windows, so the way back is tracked
+      ;; per-window rather than buffer-locally.
+      (let ((prev (window-parameter nil 'my-vterm-return-buffer)))
+        (set-window-parameter nil 'my-vterm-return-buffer nil)
+        (if (buffer-live-p prev)
+            (switch-to-buffer prev)
+          (message "No buffer to return to"))))
+     (win (select-window win))
+     (t
+      (let ((return-to (current-buffer)))
+        (require 'vterm)
+        ;; `vterm' routes through `pop-to-buffer-same-window', which
+        ;; `display-buffer-alist' can redirect; this pins it to this window.
+        (switch-to-buffer (get-buffer-create name))
+        (unless (derived-mode-p 'vterm-mode) (vterm-mode))
+        (set-window-parameter nil 'my-vterm-return-buffer return-to))))))

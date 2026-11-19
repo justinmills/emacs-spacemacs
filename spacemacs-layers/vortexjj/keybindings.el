@@ -27,3 +27,8 @@
 
 ;; Bind the function to 'SPC f o'
 (spacemacs/set-leader-keys "fm" 'my/open-current-file-in-finder)
+
+;; Override the shell layer's `SPC '' (`spacemacs/default-pop-shell'); see
+;; `my/vterm-layout-toggle' for why shell-pop can't open a terminal in the
+;; active window anymore.
+(spacemacs/set-leader-keys "'" 'my/vterm-layout-toggle)
