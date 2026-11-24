@@ -133,8 +133,8 @@ This function should only modify configuration layer settings."
      yaml
      rust
      (github-copilot :variables
-                     copilot-model "claude-4.6-sonnet"
-                     copilot-chat-default-model "claude-4.6-sonnet"
+                     copilot-model "claude-5.5-sonnet"
+                     copilot-chat-default-model "claude-5.5-sonnet"
                      github-copilot-enable-commit-messages nil)
 
      ;; My private layer(s)
@@ -765,11 +765,13 @@ before packages are loaded."
    org-html-head "<link rel=\"stylesheet\" type=\"text/css\" href=\"https://gongzhitaao.org/orgcss/org.css\"/>"
    ;; Use css styles for code blocks when exporting
    org-html-htmlize-output-type 'css
+   ;; Customize org-journal
+   org-journal-dir "~/deft/journal"
+   org-journal-file-type 'yearly
 
+   ;; Copilot - quiet down warnings
+   copilot-max-char-warning-disable t
    )
-  ;; Customize org-journal
-  (setq org-journal-dir "~/deft/journal")
-  (setq org-journal-file-type 'yearly)
 
   (custom-set-variables
    '(fill-column 100)
