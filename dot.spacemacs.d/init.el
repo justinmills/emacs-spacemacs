@@ -46,7 +46,7 @@ This function should only modify configuration layer settings."
            helm-buffer-max-length 80)
      lsp
      (markdown :variables
-               markdown-live-preview-engine 'vmd)
+               markdown-live-preview-engine 'eww)
      ;; This uses chrome, but is kind of annoying to get to work as it has to init
      ;; flymd-flyit, before any Chrome instance is started. blurg.
      ;; markdown-live-preview-engine 'flymd)
