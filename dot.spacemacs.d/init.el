@@ -851,7 +851,11 @@ This function is called at the very end of Spacemacs initialization."
                  typescript-mode undo-tree use-package uuidgen vala-mode vala-snippets verb
                  vi-tilde-fringe vim-powerline vmd-mode volatile-highlights vterm web-beautify
                  web-mode which-key winum wolfram-mode writeroom-mode ws-butler xref yaml-mode yapfify
-                 yasnippet-snippets)))
+                 yasnippet-snippets))
+   '(safe-local-variable-values
+     '((web-mode-indent-style . 2) (web-mode-block-padding . 2) (web-mode-script-padding . 2)
+       (web-mode-style-padding . 2) (typescript-backend . tide) (typescript-backend . lsp)
+       (javascript-backend . tide) (javascript-backend . tern) (javascript-backend . lsp))))
   (custom-set-faces
    ;; custom-set-faces was added by Custom.
    ;; If you edit it by hand, you could mess it up, so be careful.
