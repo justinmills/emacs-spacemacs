@@ -117,3 +117,65 @@
            (mapcar 'cdr
                    (sort (mapcar (lambda (x) (cons (random) (concat x "\n"))) lines)
                          (lambda (a b) (< (car a) (car b))))))))
+
+;; Given a buffer with a list of text, convert it to a SQL "in" clause of strings. So, basically add
+;; a ' at the beginning and turn each newline into ', ' and slap a ' at the end. This is useful for
+;; taking a list of things and turning it into a SQL query.
+(defun my-buffer-to-sql-in-clause ()
+  "Convert the current buffer to a SQL 'in' clause of strings."
+  (interactive)
+  (let ((beg (point-min))
+        (end (point-max)))
+    (save-excursion
+      (goto-char beg)
+      (insert "'")
+      (goto-char (+ end 1))
+      (insert "'")
+      (goto-char beg)
+      (while (re-search-forward "\n" nil t)
+        (replace-match "', '" nil nil)))))
+
+(defun my/open-current-file-in-finder ()
+  "Open the current buffer's file or directory in macOS Finder."
+  (interactive)
+  (let ((path (if (eq major-mode 'dired-mode)
+                  default-directory
+                (buffer-file-name))))
+    (if path
+        (shell-command (concat "open -R " (shell-quote-argument path)))
+      (message "Buffer is not visiting a file."))))
+
+;; shell-pop >= 2026 treats `shell-default-height' 100 as a full-frame popup and
+;; calls `delete-other-windows', which hides a side-by-side layout. These two
+;; replace `SPC '' with one vterm per layout, shown in the selected window.
+(defun my//vterm-layout-buffer-name ()
+  "Name of the current layout's vterm buffer.
+Mirrors the convention `make-shell-pop-command' builds in Spacemacs'
+shell layer, so `SPC '' and `SPC a t s v' share one terminal per layout."
+  (concat "*" (spacemacs//current-layout-name)
+          (if (file-remote-p default-directory) "-remote" "")
+          "-vterm-1*"))
+
+(defun my/vterm-layout-toggle ()
+  "Show this layout's vterm in the selected window, or switch back out of it."
+  (interactive)
+  (let* ((name (my//vterm-layout-buffer-name))
+         (win (get-buffer-window name)))
+    (cond
+     ((equal (buffer-name) name)
+      ;; The vterm buffer is shared across windows, so the way back is tracked
+      ;; per-window rather than buffer-locally.
+      (let ((prev (window-parameter nil 'my-vterm-return-buffer)))
+        (set-window-parameter nil 'my-vterm-return-buffer nil)
+        (if (buffer-live-p prev)
+            (switch-to-buffer prev)
+          (message "No buffer to return to"))))
+     (win (select-window win))
+     (t
+      (let ((return-to (current-buffer)))
+        (require 'vterm)
+        ;; `vterm' routes through `pop-to-buffer-same-window', which
+        ;; `display-buffer-alist' can redirect; this pins it to this window.
+        (switch-to-buffer (get-buffer-create name))
+        (unless (derived-mode-p 'vterm-mode) (vterm-mode))
+        (set-window-parameter nil 'my-vterm-return-buffer return-to))))))
