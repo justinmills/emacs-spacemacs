@@ -1,0 +1,51 @@
+#+TITLE: rexel layer
+#+TAGS: layer|shell|terminal|tool|utils
+
+* Table of Contents                                        :TOC_4_gh:noexport:
+- [[#description][Description]]
+- [[#requirements][Requirements]]
+- [[#install][Install]]
+- [[#defaults][Defaults]]
+- [[#key-bindings][Key bindings]]
+
+* Description
+
+This layer integrates [[https://github.com/dakra/rexel][rexel]] into Spacemacs for attaching to and managing Rex
+terminal sessions inside Emacs using Ghostel.
+
+* Requirements
+
+- Rex 1.0+
+- Ghostel 0.69.0+ (provided via the Spacemacs =shell= layer, declared in =layers.el=)
+
+* Install
+
+Add =rexel= to =dotspacemacs-configuration-layers= in your =~/.spacemacs.d/init.el=
+(or =~/.spacemacs=).
+
+* Defaults
+
+- =rexel-kill-buffer-action= is set to ='keep= so killing an attached buffer
+  (including via =persp-autokill-buffer-on-remove= ='kill-weak=) leaves the live
+  Rex block running rather than closing it (use =rexel-detach= / ~M-m a t r d~
+  to detach from a session).
+- =rexel-attach-display= is set to ='ask=.
+
+* Key bindings
+
+Global leader bindings (under ~M-m a t r~ / ~SPC a t r~):
+
+| Key Binding   | Description                                              |
+|---------------+----------------------------------------------------------|
+| ~M-m a t r a~ | Attach to a Rex session (=rexel-attach=)                 |
+| ~M-m a t r n~ | Create a new Rex session (=rexel-new-session=)           |
+| ~M-m a t r r~ | Open default Rex session (=rexel=)                       |
+| ~M-m a t r p~ | Open Rexel for current project (=rexel-project=)         |
+| ~M-m a t r d~ | Detach from current Rex session (=rexel-detach=)         |
+| ~M-m a t r =~ | Sync Emacs windows with Rex layout (=rexel-sync-layout=) |
+
+Block-local bindings:
+
+| Key Binding | Description                                      |
+|-------------+--------------------------------------------------|
+| ~C-c C-r~   | Rexel block prefix map (native upstream bindings) |

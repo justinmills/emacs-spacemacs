@@ -140,6 +140,7 @@ This function should only modify configuration layer settings."
      ;; My private layer(s)
      vortexjj
      agent-shell
+     rexel
      ;; org-jira ;; Don't really use this and never really did.
      )
 
