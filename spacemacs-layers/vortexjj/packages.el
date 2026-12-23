@@ -1,4 +1,4 @@
-;;; packages.el --- vortexjj layer packages file for Spacemacs.
+;;; packages.el --- vortexjj layer packages file for Spacemacs.  -*- lexical-binding: t; -*-
 ;;
 ;; Author: Justin Mills
 ;;

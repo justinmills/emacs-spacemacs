@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: t; -*-
 ;; Keybindings for my custom layer.
 ;; Shortcut to get into deft
 (global-set-key [f8] 'deft)

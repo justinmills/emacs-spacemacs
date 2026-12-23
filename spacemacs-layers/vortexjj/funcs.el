@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: t; -*-
 ;; Random functions I want provided via a spacemacs layer.
 
 ;; Mark the current file executable

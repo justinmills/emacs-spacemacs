@@ -665,7 +665,9 @@ This function is called immediately after `dotspacemacs/init', before layer
 configuration.
 It is mostly for variables that should be set before packages are loaded.
 If you are unsure, try setting them in `dotspacemacs/user-config' first."
-  )
+  ;; Emacs 31 warns on files lacking a lexical-binding cookie; keep logging to
+  ;; *Warnings* without popping up the buffer for third-party/Spacemacs files.
+  (add-to-list 'warning-suppress-types '(files missing-lexbind-cookie)))
 
 (defun dotspacemacs/user-config ()
   "Configuration for user code:
